@@ -30,14 +30,14 @@ a { color: var(--daun); }
 .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50% 50% 42% 58%; background: var(--daun); color: var(--kertas); transform: rotate(-6deg); }
 .nav-toggle { display: none; border: 0; background: transparent; color: var(--teks); width: 44px; height: 44px; font-size: 24px; }
 .site-nav { display: flex; align-items: center; gap: 4px; }
-.site-nav a { padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--teks); font-size: 15px; font-weight: 600; }
+.site-nav a { padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--teks); font-size: 15px; font-weight: 600; transition: background-color .18s ease, color .18s ease; }
 .site-nav a:hover { background: var(--daun-muda); }
 .site-nav a.on { color: var(--daun); background: #edf3e9; }
 .site-nav .nav-action { margin-left: 6px; background: var(--daun); color: var(--putih); }
 .site-nav .nav-action:hover { background: #173e2b; }
 
 main { min-height: calc(100vh - 210px); }
-.page { padding: 42px 0 64px; }
+.page { padding: 42px 0 64px; animation: masuk-halaman .24s ease-out both; }
 .page-heading { margin-bottom: 24px; }
 .page-heading h1, .section-heading h2, .hero h1 { font-family: "Fraunces", Georgia, serif; }
 .page-heading h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; }
@@ -143,8 +143,15 @@ td input, td select { min-height: 34px; width: auto; max-width: 150px; font-size
 .empty { padding: 26px; text-align: center; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
+.skeleton { border-radius: 10px; background: linear-gradient(90deg, #e7eee3 25%, #f3f7f0 50%, #e7eee3 75%); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; }
+.skeleton-title { height: 42px; width: min(260px, 70%); }
+.skeleton-line { height: 18px; margin-bottom: 12px; }
+.skeleton-line:last-child { margin-bottom: 0; }
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes masuk-halaman { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes masuk { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-copy { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-copy, .page, .skeleton { animation: none; } }
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr .72fr; }
   .menu-grid { grid-template-columns: repeat(2, 1fr); }

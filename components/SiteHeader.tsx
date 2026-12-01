@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const NAV = [
   { href: '/', label: 'Beranda' },
@@ -15,6 +15,12 @@ const NAV = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPendingHref(null);
+    setOpen(false);
+  }, [pathname]);
 
   return (
     <header className="site-header">
@@ -39,7 +45,7 @@ export function SiteHeader() {
           aria-label="Navigasi utama"
         >
           {NAV.map((item) => {
-            const active = pathname === item.href;
+            const active = (pendingHref ?? pathname) === item.href;
             const cls = [
               item.action ? 'nav-action' : '',
               active ? 'on' : '',
@@ -51,7 +57,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cls || undefined}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  if (item.href !== pathname) setPendingHref(item.href);
+                  setOpen(false);
+                }}
               >
                 {item.label}
               </Link>
