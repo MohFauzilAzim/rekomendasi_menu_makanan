@@ -5,14 +5,17 @@ let cached: SupabaseClient | null = null;
 export function getSupabase(): SupabaseClient {
   if (cached) return cached;
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url =
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
+    process.env.SUPABASE_SECRET_KEY ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_PUBLISHABLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !key) {
     throw new Error(
-      'Variabel lingkungan Supabase belum lengkap. Isi NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY (atau NEXT_PUBLIC_SUPABASE_ANON_KEY).'
+      'Variabel lingkungan Supabase belum lengkap. Isi SUPABASE_URL dan SUPABASE_SECRET_KEY (atau NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY).'
     );
   }
 
